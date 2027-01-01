@@ -11,7 +11,7 @@ Unless noted otherwise, paths are relative to `JLI_V3/`; build and run commands 
 
 | File / folder | Purpose |
 |---|---|
-| `jli_v3.c` | The JLI data structure (v8.1) **and** the reference probabilistic skip list used as its baseline. This is a header-style `.c` file included directly by the benchmark (see below) — it is not compiled or run on its own. |
+| `jli_v3.c` | The JLI data structure **and** the reference probabilistic skip list used as its baseline. This is a header-style `.c` file included directly by the benchmark (see below) — it is not compiled or run on its own. |
 | `8.c` | The benchmark harness. Includes `jli_v3.c` and runs the four benchmark sections (`BUILD`, `STATIC`, `INSERT`, `DELETE`) across configurable sizes, access patterns, and structural/tuning parameters, emitting CSV output. |
 | `parameter_search.py` | Hierarchical random-search driver that tunes JLI's structural and maintenance parameters (segment size, shortcut budget, block size, drift thresholds, maintenance intervals, etc.) against `8.c`, optimizing solely for search-latency ratio. |
 | `run_insert.py` | Runs `8.c` with a **fixed, pre-determined** set of parameters over a fixed set of (section, pattern, n) configurations — i.e. it replays an already-chosen configuration rather than searching for one. Used both for standard final-evaluation runs and for the long-run maintenance ablation (see below). |
